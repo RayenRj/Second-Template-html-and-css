@@ -1,0 +1,239 @@
+/* start variable  */
+:root{
+    --main-color: #19c8fa;
+    --transparent-color : rgba(15,116,143,0.7);
+}
+
+/* end variable  */
+
+/* start of global rules */
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: "Open Sans", sans-serif;
+    background-color: black;
+    width: 100dvw;
+}
+
+ul{
+    list-style: none;
+}
+
+.container{
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* small  */
+@media (min-width:768px){
+    .container{
+        width: 750px;
+    }
+}
+
+/* medium */
+@media (min-width:992px){
+    .container{
+        width: 970px;
+    }
+}
+/* large  */
+@media (min-width:1200px){
+    .container{
+        width: 1170px;
+    }
+}
+/* end of global rules */
+
+
+/* start header  */
+
+header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+}
+header .container{
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 97px;
+}
+
+header .container::after{
+    content: '';
+    position:absolute;
+    height: 1px;
+    background-color: #a2a2a2;
+    width: calc(100% - 30px);
+    bottom: 0;
+    left: 15px;
+}
+
+header .container .logo img{
+    height: 50px;
+}
+
+header .container nav{
+    flex-grow: 1;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    align-content: center;
+} 
+
+header .container .toggle-menu{
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+@media (min-width:768px){
+    header .container .toggle-menu{
+        display: none;
+    }
+    
+}
+
+
+
+
+header .container nav ul{
+    display: flex;
+    /* width: 80%;
+    justify-content: space-evenly; */
+}
+
+
+
+header nav ul li a{
+    color: white;
+    display: block;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3px all ease;
+    padding: 40px 10px;
+    position: relative;
+    z-index: 2;
+
+}
+
+
+@media (max-width:768px){
+    header .container nav ul{
+        display: none;
+    }
+    header .container .toggle-menu:hover + ul{
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.427);
+    }
+    header nav ul li a{
+        padding: 15px !important;
+    }
+
+}
+
+header nav ul li a.active,
+header nav ul li a:hover{
+    color: var(--main-color);
+    border-bottom: 1px solid var(--main-color);
+}
+
+header nav .form{
+    width: 40px;
+    height: 30px;
+    margin-left: 40px;
+    position: relative;
+    border-left: 1.5px solid #fff;
+
+}
+
+header nav .form i{
+    color: white;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    font-size: 20px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: 0.3 ease-in-out all;
+}
+header nav .form i:hover{
+    color: var(--main-color);
+}
+
+
+
+
+/* end header  */
+
+/* start landing  */
+.landing{
+    min-height: 100vh;
+    background-image: url('../image/landing.jpg');
+    background-size: cover;
+    background-color: #1f2021; 
+    position: relative;
+    /* this background-color in case that there is a problem in the background-image */
+
+}
+.landing .overlay{
+    background-color: rgba(0, 0, 0, 0.576);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.landing .text{
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50%;
+    color: white;
+    padding: 50px;
+    background-color: var(--transparent-color);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.landing .text .content{
+    max-width: 500px; 
+}
+
+.landing .text .content h2{
+    font-size: 32px;
+    font-weight: normal;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.landing .text .content p{
+    font-size: 14px;
+    line-height: 2;
+}
+/* end landing */
